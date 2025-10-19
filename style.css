@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Quicksand&display=swap');
+
+body {
+  font-family: "Quicksand", sans-serif;
+  background: linear-gradient(135deg, #fceabb, #f8b500);
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.book {
+  width: 90%;
+  max-width: 900px;
+  height: 75vh;
+  perspective: 2000px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.3);
+}
+
+.page {
+  width: 100%;
+  height: 100%;
+  background: #fffaf0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: left center;
+  transform: rotateY(180deg);
+  transition: transform 0.8s ease;
+  padding: 40px 50px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.page.active {
+  transform: rotateY(0deg);
+  z-index: 2;
+}
+
+.cover {
+  border: 6px double #d4af37;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fffdf5, #f9f3d2);
+  box-shadow: inset 0 0 20px rgba(212, 175, 55, 0.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.cover .title {
+  font-family: "Playfair Display", serif;
+  font-size: 3.5rem;
+  color: #6a1b9a;
+  margin-bottom: 20px;
+}
+
+.cover .author {
+  font-size: 1.5rem;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.cover .year {
+  font-size: 1.2rem;
+  color: #666;
+}
+
+h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+  color: #2e7d32;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 1.3rem;
+  color: #333;
+  line-height: 1.9;
+  text-align: justify;
+  margin-bottom: 20px;
+}
+
+.controls {
+  margin-top: 20px;
+}
+
+button {
+  background: #6a1b9a;
+  color: #fff;
+  border: none;
+  padding: 12px 22px;
+  margin: 0 8px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #9c27b0;
+  transform: scale(1.05);
+}
